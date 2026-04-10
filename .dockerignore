@@ -1,0 +1,13 @@
+# App folder
+build/
+!build/libs/
+
+.gradle/
+.idea/
+*.iml
+.temp_dev/
+.env
+.git/
+.vscode/
+Dockerfile
+docker-compose.yml

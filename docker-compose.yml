@@ -1,0 +1,27 @@
+volumes:
+  pg_sells:
+
+services:
+  sells_db:
+    image: postgres
+    restart: always
+    environment:
+      - POSTGRES_USER=${DB_USER:-user}
+      - POSTGRES_PASSWORD=${DB_PASS:-pass}
+      - POSTGRES_DB=sells_db
+    volumes:
+      - pg_sells:/var/liib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+  app:
+    restart: always
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - sells_db
+    environment:
+      SPRING_DATASOURCE_URL: 'jdbc:postgresql://sells_db:5432/sells_db'
+      SPRING_DATASOURCE_USERNAME: ${DB_USER:-user}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASS:-pass}
+      JAVA_OPTS: '-Xmx512m'
